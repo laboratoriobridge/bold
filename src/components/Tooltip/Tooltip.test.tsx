@@ -114,17 +114,62 @@ it('should compose onPointerEnter, onPointerLeave, onFocus and onBlur functions'
   expect(document.body.querySelector('[role="tooltip"]')?.getAttribute('aria-hidden')).toEqual('false')
 })
 
-it('should switch "title" and "aria-describedby" props on target element when tooltip is visible/invisible', async () => {
+it('should set "aria-describedby" on target element only while tooltip is visible', async () => {
   const { getByTestId } = await actRender(<TooltipTest text='lorem' />)
   const target = getByTestId('tooltip-inner-span')
 
   expect(target.getAttribute('aria-describedby')).toEqual(null)
-  expect(target.getAttribute('title')).toEqual('lorem')
 
   await act(async () => {
     fireEvent.focus(target)
   })
 
   expect(target.getAttribute('aria-describedby')).toEqual('tooltip-abc')
-  expect(target.getAttribute('title')).toEqual(null)
+  expect(document.getElementById('tooltip-abc')?.textContent).toEqual('lorem')
+
+  await act(async () => {
+    fireEvent.blur(target)
+  })
+
+  expect(target.getAttribute('aria-describedby')).toEqual(null)
+})
+
+it('should not set the native "title" attribute on target element', async () => {
+  const { getByTestId } = await actRender(<TooltipTest text='lorem' />)
+  const target = getByTestId('tooltip-inner-span')
+
+  expect(target.hasAttribute('title')).toBeFalsy()
+
+  await act(async () => {
+    fireEvent.focus(target)
+  })
+  expect(target.hasAttribute('title')).toBeFalsy()
+
+  await act(async () => {
+    fireEvent.blur(target)
+  })
+  expect(target.hasAttribute('title')).toBeFalsy()
+})
+
+it('should keep the "title" attribute set on the child element', async () => {
+  const { getByText } = await actRender(
+    <Tooltip text='Tooltip text'>
+      <button title='Child title'>Testing</button>
+    </Tooltip>
+  )
+  const target = getByText('Testing')
+
+  expect(target.getAttribute('title')).toEqual('Child title')
+
+  await act(async () => {
+    fireEvent.focus(target)
+  })
+  expect(target.getAttribute('title')).toEqual('Child title')
+})
+
+it('should not capture pointer events on the tooltip element', async () => {
+  const { getByText } = await actRender(<TooltipTest />)
+  fireEvent.focus(getByText('Testing'))
+
+  expect(document.body.querySelector('[role="tooltip"]')).toHaveStyleRule('pointer-events', 'none')
 })
