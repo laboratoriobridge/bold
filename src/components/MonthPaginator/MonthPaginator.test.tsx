@@ -78,6 +78,13 @@ describe('MonthPaginator', () => {
     expect(openButton.hasAttribute('disabled')).toBeFalsy()
   })
 
+  it('should set "aria-label" on arrow buttons', () => {
+    const { getByTestId } = render(<MonthPaginator month={now.getMonth()} year={now.getFullYear()} />)
+
+    expect(getByTestId('MonthPaginator.PrevButton').getAttribute('aria-label')).toEqual('Previous month')
+    expect(getByTestId('MonthPaginator.NextButton').getAttribute('aria-label')).toEqual('Next month')
+  })
+
   it('should fill the prop year if none is given', () => {
     const { rerender, getAllByText } = render(<MonthPaginator month={now.getMonth()} year={now.getFullYear()} />)
 
