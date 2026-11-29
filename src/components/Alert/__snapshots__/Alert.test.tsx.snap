@@ -312,7 +312,6 @@ exports[`should render correctly 1`] = `
         <button
           aria-label="Close"
           class="emotion-4"
-          title="Close"
           type="button"
         >
           <span>
@@ -365,7 +364,6 @@ exports[`should render correctly 1`] = `
         <button
           aria-label="Close"
           class="emotion-4"
-          title="Close"
           type="button"
         >
           <span>
@@ -418,7 +416,6 @@ exports[`should render correctly 1`] = `
         <button
           aria-label="Close"
           class="emotion-4"
-          title="Close"
           type="button"
         >
           <span>
@@ -471,7 +468,6 @@ exports[`should render correctly 1`] = `
         <button
           aria-label="Close"
           class="emotion-4"
-          title="Close"
           type="button"
         >
           <span>
@@ -960,7 +956,6 @@ exports[`should render correctly when inline and with close button 1`] = `
         <button
           aria-label="Close"
           class="emotion-4"
-          title="Close"
           type="button"
         >
           <span>
@@ -1013,7 +1008,6 @@ exports[`should render correctly when inline and with close button 1`] = `
         <button
           aria-label="Close"
           class="emotion-4"
-          title="Close"
           type="button"
         >
           <span>
@@ -1066,7 +1060,6 @@ exports[`should render correctly when inline and with close button 1`] = `
         <button
           aria-label="Close"
           class="emotion-4"
-          title="Close"
           type="button"
         >
           <span>
@@ -1119,7 +1112,6 @@ exports[`should render correctly when inline and with close button 1`] = `
         <button
           aria-label="Close"
           class="emotion-4"
-          title="Close"
           type="button"
         >
           <span>

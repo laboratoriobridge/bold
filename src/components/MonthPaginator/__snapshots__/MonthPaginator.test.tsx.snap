@@ -154,7 +154,6 @@ exports[`MonthPaginator should render correctly with ghost 1`] = `
         <button
           class="emotion-1"
           data-testid="MonthPaginator.PrevButton"
-          title="Previous month"
           type="button"
         >
           <span>
@@ -177,7 +176,6 @@ exports[`MonthPaginator should render correctly with ghost 1`] = `
         <button
           class="emotion-3"
           data-testid="MonthPaginator.ShowMonthsButton"
-          title="Show months"
           type="button"
         >
           <span>
@@ -192,7 +190,6 @@ exports[`MonthPaginator should render correctly with ghost 1`] = `
         <button
           class="emotion-1"
           data-testid="MonthPaginator.NextButton"
-          title="Next month"
           type="button"
         >
           <span>
@@ -377,7 +374,6 @@ exports[`MonthPaginator should render correctly with month and year 1`] = `
         <button
           class="emotion-1"
           data-testid="MonthPaginator.PrevButton"
-          title="Previous month"
           type="button"
         >
           <span>
@@ -400,7 +396,6 @@ exports[`MonthPaginator should render correctly with month and year 1`] = `
         <button
           class="emotion-3"
           data-testid="MonthPaginator.ShowMonthsButton"
-          title="Show months"
           type="button"
         >
           <span>
@@ -415,7 +410,6 @@ exports[`MonthPaginator should render correctly with month and year 1`] = `
         <button
           class="emotion-1"
           data-testid="MonthPaginator.NextButton"
-          title="Next month"
           type="button"
         >
           <span>
