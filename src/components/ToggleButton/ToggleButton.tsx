@@ -8,80 +8,44 @@ import { Tooltip } from '../Tooltip'
 import { ToggleButtonGroupContext } from './ToggleButtonGroupContext'
 import { createBaseStyles, createSkinStyles, ToggleButtonColor, ToggleButtonSkin } from './ToggleButtonSkins'
 
-interface ToggleButtonBaseProps
+interface ToggleButtonBaseProps<T>
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'style' | 'onChange' | 'value' | 'color' | 'children'> {
-  /**
-   * Identifies the button inside a `ToggleButtonGroup`.
-   */
-  value?: string
+  value?: T
 
-  /**
-   * Whether the button is selected (controlled).
-   */
   selected?: boolean
 
-  /**
-   * Whether the button is initially selected (uncontrolled).
-   */
   defaultSelected?: boolean
 
-  /**
-   * Called when the user toggles the button. Not called for buttons controlled by a `ToggleButtonGroup`
-   * (use the group's `onChange` instead).
-   */
   onChange?(selected: boolean): void
 
-  /**
-   * Visual style. Use the same skin for every button of an action group.
-   * Inherited from the `ToggleButtonGroup` when not informed.
-   */
   skin?: ToggleButtonSkin
 
-  /**
-   * Color of the selected state. Use only one color per action group.
-   * Inherited from the `ToggleButtonGroup` when not informed.
-   */
   color?: ToggleButtonColor
 
-  /**
-   * Tooltip text. Defaults to `aria-label` on icon-only buttons.
-   */
   tooltip?: string
 
   style?: ExternalStyles
 }
 
-export interface ToggleButtonTextProps extends ToggleButtonBaseProps {
-  /**
-   * The label must be the same on every state.
-   */
+export interface ToggleButtonTextProps<T = string> extends ToggleButtonBaseProps<T> {
   children: React.ReactNode
   icon?: IconImage
 
-  /**
-   * Icon used when the button is selected. Falls back to `icon`.
-   */
   selectedIcon?: IconImage
 }
 
-export interface ToggleButtonIconProps extends ToggleButtonBaseProps {
+export interface ToggleButtonIconProps<T = string> extends ToggleButtonBaseProps<T> {
   icon: IconImage
 
-  /**
-   * Icon used when the button is selected. Falls back to `icon`. Prefer filled icons.
-   */
   selectedIcon?: IconImage
   children?: undefined
 
-  /**
-   * Icon-only buttons must have a descriptive label (e.g. "Bold", not "B").
-   */
   'aria-label': string
 }
 
-export type ToggleButtonProps = ToggleButtonTextProps | ToggleButtonIconProps
+export type ToggleButtonProps<T = string> = ToggleButtonTextProps<T> | ToggleButtonIconProps<T>
 
-export function ToggleButton(props: ToggleButtonProps) {
+export function ToggleButton<T = string>(props: ToggleButtonProps<T>) {
   const {
     value,
     selected: selectedProp,
@@ -102,8 +66,9 @@ export function ToggleButton(props: ToggleButtonProps) {
   const group = useContext(ToggleButtonGroupContext)
   const isGrouped = !!group && value !== undefined
 
+  const isControlled = 'selected' in props
   const [innerSelected, setInnerSelected] = useState(!!defaultSelected)
-  const selected = isGrouped ? group.isSelected(value) : selectedProp ?? innerSelected
+  const selected = isGrouped ? group.isSelected(value) : isControlled ? !!selectedProp : innerSelected
 
   const skin = skinProp ?? group?.skin ?? 'outline'
   const color = colorProp ?? group?.color ?? 'blue'
@@ -125,7 +90,7 @@ export function ToggleButton(props: ToggleButtonProps) {
     if (isGrouped) {
       group.toggle(value)
     } else {
-      if (selectedProp === undefined) {
+      if (!isControlled) {
         setInnerSelected(!selected)
       }
       onChange?.(!selected)
@@ -137,12 +102,11 @@ export function ToggleButton(props: ToggleButtonProps) {
 
   const button = (
     <button
-      type='button'
       aria-pressed={selected}
-      value={value}
-      // Disabled buttons are removed from the tab order.
-      tabIndex={disabled ? -1 : undefined}
+      name={group?.name}
+      value={value != null ? String(value) : undefined}
       {...rest}
+      type='button'
       disabled={disabled}
       className={classes}
       onClick={handleClick}
@@ -160,5 +124,13 @@ export function ToggleButton(props: ToggleButtonProps) {
 
   const tooltipText = tooltip ?? (iconOnly ? props['aria-label'] : undefined)
 
-  return tooltipText ? <Tooltip text={tooltipText}>{button}</Tooltip> : button
+  const describedByTooltip = tooltipText !== props['aria-label']
+
+  return tooltipText ? (
+    <Tooltip text={tooltipText} describe={describedByTooltip}>
+      {button}
+    </Tooltip>
+  ) : (
+    button
+  )
 }

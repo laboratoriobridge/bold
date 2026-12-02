@@ -47,6 +47,16 @@ The selected state can be blue, red or green. Choose it considering the goal of 
 
 Use `ToggleButtonGroup` to group the buttons. The `multiple` prop defines if more than one button can be selected at the same time.
 
+- Without `multiple`, `value` and `onChange` work with a single value (or `null` when nothing is selected). Clicking the selected button does nothing, unless the `clearable` prop is set.
+- With `multiple`, `value` and `onChange` work with a list of values.
+- The value of each button can be of any type (`string`, `boolean`, `enum`, etc.).
+
+## Usage in forms
+
+`ToggleButtonGroup` accepts the `label`, `required`, `error` and `name` props, like the other form fields. Empty values (`undefined`, `null` or `''`) are handled as "nothing selected".
+
+The `onFocus` and `onBlur` events are only fired when the focus enters or leaves the group, not when it moves between the buttons.
+
 ## States
 
 | State    | Description                                                                       |

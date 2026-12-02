@@ -48,7 +48,7 @@ exports[`should render correctly 1`] = `
 }
 
 .emotion-1:not(:disabled):hover {
-  background-color: rgba(57,59,67,0.1);
+  background-color: rgba(58,58,71,0.1);
 }
 
 .emotion-1:not(:disabled):active {
@@ -181,7 +181,7 @@ exports[`should render correctly when selected 1`] = `
 }
 
 .emotion-1:not(:disabled):hover {
-  background-color: rgba(57,59,67,0.1);
+  background-color: rgba(58,58,71,0.1);
 }
 
 .emotion-1:not(:disabled):active {
@@ -340,7 +340,7 @@ exports[`should render correctly with ghost skin and colors 1`] = `
 }
 
 .emotion-1:not(:disabled):hover {
-  background-color: rgba(57,59,67,0.1);
+  background-color: rgba(58,58,71,0.1);
 }
 
 .emotion-1:not(:disabled):active {
@@ -422,7 +422,7 @@ exports[`should render correctly with ghost skin and colors 1`] = `
 }
 
 .emotion-3:not(:disabled):hover {
-  background-color: rgba(57,59,67,0.1);
+  background-color: rgba(58,58,71,0.1);
 }
 
 .emotion-3:not(:disabled):active {
@@ -534,7 +534,7 @@ exports[`should render icon-only variant with aria-label 1`] = `
 }
 
 .emotion-1:not(:disabled):hover {
-  background-color: rgba(57,59,67,0.1);
+  background-color: rgba(58,58,71,0.1);
 }
 
 .emotion-1:not(:disabled):active {

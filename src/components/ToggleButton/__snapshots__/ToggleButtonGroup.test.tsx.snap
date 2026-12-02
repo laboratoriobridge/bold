@@ -2,14 +2,42 @@
 
 exports[`should pass skin and color down to buttons 1`] = `
 .emotion-2 {
-  display: -webkit-inline-box;
-  display: -webkit-inline-flex;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
   -webkit-flex-wrap: wrap;
   -ms-flex-wrap: wrap;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.emotion-5 {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+
+.emotion-4 {
+  display: inline-block;
+  margin-bottom: 0rem;
+  margin-top: 0rem;
+}
+
+.emotion-4:first-of-type {
+  margin-top: 0;
+}
+
+.emotion-4:last-of-type {
+  margin-bottom: 0;
+}
+
+.emotion-4:empty {
+  display: none;
 }
 
 .emotion-0 {
@@ -85,7 +113,7 @@ exports[`should pass skin and color down to buttons 1`] = `
 }
 
 .emotion-1:not(:disabled):hover {
-  background-color: rgba(57,59,67,0.1);
+  background-color: rgba(58,58,71,0.1);
 }
 
 .emotion-1:not(:disabled):active {
@@ -123,37 +151,77 @@ exports[`should pass skin and color down to buttons 1`] = `
 
 <div>
   <div
-    class="emotion-2"
-    role="group"
+    class="emotion-5"
   >
-    <button
-      aria-pressed="true"
-      class="emotion-1"
-      tabindex="0"
-      type="button"
-      value="a"
+    <div
+      class="emotion-4"
     >
-      <span
-        class="emotion-0"
-        data-text="A"
+      <div
+        class="emotion-3"
       >
-        A
-      </span>
-    </button>
+        <div
+          class="emotion-2"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            class="emotion-1"
+            tabindex="0"
+            type="button"
+            value="a"
+          >
+            <span
+              class="emotion-0"
+              data-text="A"
+            >
+              A
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 `;
 
 exports[`should render correctly 1`] = `
 .emotion-4 {
-  display: -webkit-inline-box;
-  display: -webkit-inline-flex;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
   -webkit-flex-wrap: wrap;
   -ms-flex-wrap: wrap;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.emotion-7 {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+
+.emotion-6 {
+  display: inline-block;
+  margin-bottom: 0rem;
+  margin-top: 0rem;
+}
+
+.emotion-6:first-of-type {
+  margin-top: 0;
+}
+
+.emotion-6:last-of-type {
+  margin-bottom: 0;
+}
+
+.emotion-6:empty {
+  display: none;
 }
 
 .emotion-1 {
@@ -203,7 +271,7 @@ exports[`should render correctly 1`] = `
 }
 
 .emotion-1:not(:disabled):hover {
-  background-color: rgba(57,59,67,0.1);
+  background-color: rgba(58,58,71,0.1);
 }
 
 .emotion-1:not(:disabled):active {
@@ -274,38 +342,50 @@ exports[`should render correctly 1`] = `
 
 <div>
   <div
-    aria-label="Group"
-    class="emotion-4"
-    role="group"
+    class="emotion-7"
   >
-    <button
-      aria-pressed="true"
-      class="emotion-1"
-      tabindex="0"
-      type="button"
-      value="a"
+    <div
+      class="emotion-6"
     >
-      <span
-        class="emotion-0"
-        data-text="A"
+      <div
+        class="emotion-5"
       >
-        A
-      </span>
-    </button>
-    <button
-      aria-pressed="false"
-      class="emotion-1"
-      tabindex="-1"
-      type="button"
-      value="b"
-    >
-      <span
-        class="emotion-0"
-        data-text="B"
-      >
-        B
-      </span>
-    </button>
+        <div
+          aria-label="Group"
+          class="emotion-4"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            class="emotion-1"
+            tabindex="0"
+            type="button"
+            value="a"
+          >
+            <span
+              class="emotion-0"
+              data-text="A"
+            >
+              A
+            </span>
+          </button>
+          <button
+            aria-pressed="false"
+            class="emotion-1"
+            tabindex="-1"
+            type="button"
+            value="b"
+          >
+            <span
+              class="emotion-0"
+              data-text="B"
+            >
+              B
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 `;

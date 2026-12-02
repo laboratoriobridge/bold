@@ -6,11 +6,8 @@ export type ToggleButtonSkin = 'outline' | 'ghost'
 export type ToggleButtonColor = 'blue' | 'red' | 'green'
 
 interface ColorTokens {
-  /** Border/content color of the selected state (and of the focus ring). */
   main: string
-  /** Surface of the selected state. */
   surface: string
-  /** Surface of the selected state while hovered. Also the border and content of the disabled state. */
   surfaceHover: string
 }
 
@@ -39,16 +36,8 @@ const getColorTokens = (theme: Theme, color: ToggleButtonColor): ColorTokens => 
   }
 }
 
-/**
- * Hover surface of the default state (Figma "Gray/Hover": #393B43 at 10%).
- */
-const hoverSurface = hexToRGB('#393B43', 0.1)
-
 const pressedShadow = 'inset 0 1px 4px 0 rgba(0, 0, 0, 0.14), inset 0 2px 4px 0 rgba(0, 0, 0, 0.08)'
 
-/**
- * Focus ring: 1px gap and a 2px ring around the button.
- */
 const focusRing = (theme: Theme, color: string) => `0 0 0 1px ${theme.pallete.surface.main}, 0 0 0 3px ${color}`
 
 export const createBaseStyles = (theme: Theme, color: ToggleButtonColor) => {
@@ -62,10 +51,10 @@ export const createBaseStyles = (theme: Theme, color: ToggleButtonColor) => {
       display: 'inline-flex',
       alignItems: 'center',
       justifyContent: 'center',
-      boxSizing: 'border-box', // borders are inside the size, as in the design
-      height: '2rem', // fixed size, bigger than the 24px required by WCAG 2.5.8 (target size)
+      boxSizing: 'border-box',
+      height: '2rem',
       minWidth: '2rem',
-      padding: '0 calc(0.5rem - 1px)', // discount border size
+      padding: '0 calc(0.5rem - 1px)',
       border: '1px solid transparent',
       borderRadius: theme.radius.button,
       backgroundColor: 'transparent',
@@ -87,10 +76,6 @@ export const createBaseStyles = (theme: Theme, color: ToggleButtonColor) => {
         marginRight: '0.25rem',
       },
     } as Interpolation,
-    /**
-     * Reserves the width of the bold text, so the button does not change its size when the
-     * font weight changes between states.
-     */
     text: {
       display: 'inline-flex',
       flexDirection: 'column',
@@ -111,6 +96,8 @@ export const createBaseStyles = (theme: Theme, color: ToggleButtonColor) => {
 export const createSkinStyles = (theme: Theme, skin: ToggleButtonSkin, color: ToggleButtonColor) => {
   const tokens = getColorTokens(theme, color)
   const focusShadow = focusRing(theme, tokens.main)
+
+  const hoverSurface = hexToRGB(theme.pallete.gray.c20, 0.1)
 
   const selected = {
     color: tokens.main,
@@ -152,7 +139,7 @@ export const createSkinStyles = (theme: Theme, skin: ToggleButtonSkin, color: To
         ...common,
         '&[aria-pressed="true"]': {
           ...selected,
-          borderBottomWidth: '2px', // transparent, keeps the same box model of the outline skin
+          borderBottomWidth: '2px',
         },
       } as Interpolation,
     }

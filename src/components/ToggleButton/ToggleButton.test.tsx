@@ -83,7 +83,7 @@ it('should not toggle when onClick prevents default', () => {
   expect(getByRole('button').getAttribute('aria-pressed')).toEqual('false')
 })
 
-it('should be removed from tab order and ignore clicks when disabled', () => {
+it('should not be focusable and should ignore clicks when disabled', () => {
   const onChange = jest.fn()
   const { getByRole } = render(
     <ToggleButton disabled onChange={onChange}>
@@ -92,11 +92,30 @@ it('should be removed from tab order and ignore clicks when disabled', () => {
   )
   const button = getByRole('button')
 
-  expect(button.getAttribute('disabled')).not.toBeNull()
-  expect(button.getAttribute('tabindex')).toEqual('-1')
+  button.focus()
+  expect(document.activeElement).not.toBe(button)
 
   fireEvent.click(button)
   expect(onChange).not.toHaveBeenCalled()
+})
+
+it('should always have type="button", even when the field spreads another type', () => {
+  const { getByRole } = render(<ToggleButton {...({ type: 'checkbox' } as any)}>Button</ToggleButton>)
+  expect(getByRole('button').getAttribute('type')).toEqual('button')
+})
+
+it('should stay controlled when "selected" is present but undefined', () => {
+  const onChange = jest.fn()
+  const { getByRole } = render(
+    <ToggleButton selected={undefined} onChange={onChange}>
+      Button
+    </ToggleButton>
+  )
+  const button = getByRole('button')
+
+  fireEvent.click(button)
+  expect(onChange).toHaveBeenCalledWith(true)
+  expect(button.getAttribute('aria-pressed')).toEqual('false')
 })
 
 it('should render icon-only variant with aria-label', () => {
@@ -131,4 +150,23 @@ it('should accept the tooltip prop and HTML button props', () => {
   )
   expect(getByRole('button').getAttribute('id')).toEqual('test')
   expect(getByRole('button').getAttribute('title')).toEqual('Some tip')
+})
+
+it('should not describe an icon-only button by a tooltip that repeats its aria-label', () => {
+  const { getByRole } = render(<ToggleButton icon='bold' aria-label='Bold' />)
+  const button = getByRole('button')
+
+  fireEvent.focus(button)
+  expect(button.getAttribute('aria-label')).toEqual('Bold')
+  expect(button.getAttribute('aria-describedby')).toBeNull()
+})
+
+it('should describe the button by the tooltip when it has a different text than the aria-label', () => {
+  const { getByRole } = render(<ToggleButton icon='bold' aria-label='Bold' tooltip='Make the text bold' />)
+  const button = getByRole('button')
+
+  fireEvent.focus(button)
+  const tooltipId = button.getAttribute('aria-describedby')
+  expect(tooltipId).not.toBeNull()
+  expect(document.getElementById(tooltipId).textContent).toEqual('Make the text bold')
 })

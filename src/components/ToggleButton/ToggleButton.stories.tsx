@@ -87,7 +87,7 @@ export const Controlled = () => {
 }
 
 export const YesNoGroup = () => {
-  const [value, setValue] = useState<string[]>(['yes'])
+  const [value, setValue] = useState<string | null>('yes')
 
   return (
     <HFlow alignItems='center'>
@@ -116,5 +116,29 @@ export const GhostGroup = () => (
     <ToggleButton value='c' disabled>
       Option C
     </ToggleButton>
+  </ToggleButtonGroup>
+)
+
+export const WithLabelAndError = () => {
+  const [value, setValue] = useState<string | null>(null)
+
+  return (
+    <ToggleButtonGroup
+      label='Question?'
+      required
+      error={value === null && 'Select an option'}
+      value={value}
+      onChange={setValue}
+    >
+      <ToggleButton value='yes'>Yes</ToggleButton>
+      <ToggleButton value='no'>No</ToggleButton>
+    </ToggleButtonGroup>
+  )
+}
+
+export const Clearable = () => (
+  <ToggleButtonGroup clearable defaultValue='yes' aria-label='Question'>
+    <ToggleButton value='yes'>Yes</ToggleButton>
+    <ToggleButton value='no'>No</ToggleButton>
   </ToggleButtonGroup>
 )

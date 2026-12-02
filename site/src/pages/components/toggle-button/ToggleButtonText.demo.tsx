@@ -5,7 +5,7 @@ function ToggleButtonText() {
   return (
     <HFlow alignItems='center'>
       <Text fontWeight='bold'>Question?</Text>
-      <ToggleButtonGroup defaultValue={['yes']} aria-label='Question'>
+      <ToggleButtonGroup defaultValue='yes' aria-label='Question'>
         <ToggleButton value='yes'>Yes</ToggleButton>
         <ToggleButton value='no'>No</ToggleButton>
       </ToggleButtonGroup>

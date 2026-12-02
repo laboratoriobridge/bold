@@ -21,7 +21,7 @@ A versão `ghost` tem algumas especificidades a fim de garantir a acessibilidade
 
 ## Estrutura
 
-É um composto por três elementos: a borda, o conteúdo e a superfície. Cada um terá uma característica específica nos diferentes estados de interação.
+É composto por três elementos: a borda, o conteúdo e a superfície. Cada um terá uma característica específica nos diferentes estados de interação.
 
 ## Variantes
 
@@ -46,6 +46,16 @@ O estado selecionado do toggle button pode ser utilizado com três versões: azu
 ## Multiseleção
 
 Utilize o `ToggleButtonGroup` para agrupar os botões. A prop `multiple` define se mais de um botão pode ser selecionado ao mesmo tempo.
+
+- Sem `multiple`, o `value` e o `onChange` trabalham com um único valor (ou `null`, quando nada está selecionado). Clicar no botão já selecionado não faz nada, a não ser que a prop `clearable` seja informada.
+- Com `multiple`, o `value` e o `onChange` trabalham com uma lista de valores.
+- O valor de cada botão pode ser de qualquer tipo (`string`, `boolean`, `enum`, etc.).
+
+## Uso em formulários
+
+O `ToggleButtonGroup` aceita as props `label`, `required`, `error` e `name`, assim como os demais campos de formulário. Valores vazios (`undefined`, `null` ou `''`) são tratados como "nada selecionado".
+
+Os eventos `onFocus` e `onBlur` são disparados apenas quando o foco entra ou sai do grupo, e não a cada troca entre os botões.
 
 ## Estados
 

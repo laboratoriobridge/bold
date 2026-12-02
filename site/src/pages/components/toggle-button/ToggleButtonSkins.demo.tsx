@@ -4,18 +4,18 @@ import React from 'react'
 function ToggleButtonSkins() {
   return (
     <VFlow>
-      <ToggleButtonGroup skin='outline' defaultValue={['b']} aria-label='Outline'>
-        <ToggleButton value='a'>Button</ToggleButton>
-        <ToggleButton value='b'>Button</ToggleButton>
-        <ToggleButton value='c' disabled>
-          Button
+      <ToggleButtonGroup skin='outline' defaultValue='week' aria-label='Outline'>
+        <ToggleButton value='day'>Day</ToggleButton>
+        <ToggleButton value='week'>Week</ToggleButton>
+        <ToggleButton value='month' disabled>
+          Month
         </ToggleButton>
       </ToggleButtonGroup>
-      <ToggleButtonGroup skin='ghost' defaultValue={['b']} aria-label='Ghost'>
-        <ToggleButton value='a'>Button</ToggleButton>
-        <ToggleButton value='b'>Button</ToggleButton>
-        <ToggleButton value='c' disabled>
-          Button
+      <ToggleButtonGroup skin='ghost' defaultValue='grid' aria-label='Ghost'>
+        <ToggleButton value='list'>List</ToggleButton>
+        <ToggleButton value='grid'>Grid</ToggleButton>
+        <ToggleButton value='map' disabled>
+          Map
         </ToggleButton>
       </ToggleButtonGroup>
     </VFlow>
