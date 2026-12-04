@@ -151,22 +151,3 @@ it('should accept the tooltip prop and HTML button props', () => {
   expect(getByRole('button').getAttribute('id')).toEqual('test')
   expect(getByRole('button').getAttribute('title')).toEqual('Some tip')
 })
-
-it('should not describe an icon-only button by a tooltip that repeats its aria-label', () => {
-  const { getByRole } = render(<ToggleButton icon='bold' aria-label='Bold' />)
-  const button = getByRole('button')
-
-  fireEvent.focus(button)
-  expect(button.getAttribute('aria-label')).toEqual('Bold')
-  expect(button.getAttribute('aria-describedby')).toBeNull()
-})
-
-it('should describe the button by the tooltip when it has a different text than the aria-label', () => {
-  const { getByRole } = render(<ToggleButton icon='bold' aria-label='Bold' tooltip='Make the text bold' />)
-  const button = getByRole('button')
-
-  fireEvent.focus(button)
-  const tooltipId = button.getAttribute('aria-describedby')
-  expect(tooltipId).not.toBeNull()
-  expect(document.getElementById(tooltipId).textContent).toEqual('Make the text bold')
-})

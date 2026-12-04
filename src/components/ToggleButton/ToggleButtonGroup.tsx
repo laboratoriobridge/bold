@@ -12,25 +12,69 @@ import { ToggleButtonColor, ToggleButtonSkin } from './ToggleButtonSkins'
 interface ToggleButtonGroupBaseProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'style' | 'onChange' | 'defaultValue'>,
     UseFormControlProps {
+  /**
+   * Name of the native buttons of the group, to be used in forms.
+   */
   name?: string
+
+  /**
+   * Visual style of all buttons of the group.
+   */
   skin?: ToggleButtonSkin
+
+  /**
+   * Color of the selected state of all buttons of the group.
+   */
   color?: ToggleButtonColor
+
+  /**
+   * Disables all buttons of the group. A button can't be enabled while its group is disabled.
+   */
   disabled?: boolean
   style?: ExternalStyles
 }
 
 export interface ToggleButtonGroupSingleProps<T> extends ToggleButtonGroupBaseProps {
+  /**
+   * Whether more than one button can be selected at the same time.
+   * When `false`, `value` and `onChange` use a single value (or `null` when nothing is selected).
+   */
   multiple?: false
+
+  /**
+   * Selected value (controlled). Values are compared by reference, so objects must be the same
+   * instances used in the buttons.
+   */
   value?: T | null
+
+  /**
+   * Initially selected value (uncontrolled).
+   */
   defaultValue?: T | null
 
+  /**
+   * Whether clicking the selected button clears the selection.
+   */
   clearable?: boolean
   onChange?(value: T | null): void
 }
 
 export interface ToggleButtonGroupMultipleProps<T> extends ToggleButtonGroupBaseProps {
+  /**
+   * Whether more than one button can be selected at the same time.
+   * When `true`, `value` and `onChange` use a list of values.
+   */
   multiple: true
+
+  /**
+   * Selected values (controlled). Values are compared by reference, so objects must be the same
+   * instances used in the buttons.
+   */
   value?: T[]
+
+  /**
+   * Initially selected values (uncontrolled).
+   */
   defaultValue?: T[]
   onChange?(value: T[]): void
 }

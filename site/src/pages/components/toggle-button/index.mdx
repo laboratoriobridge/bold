@@ -49,7 +49,7 @@ Use `ToggleButtonGroup` to group the buttons. The `multiple` prop defines if mor
 
 - Without `multiple`, `value` and `onChange` work with a single value (or `null` when nothing is selected). Clicking the selected button does nothing, unless the `clearable` prop is set.
 - With `multiple`, `value` and `onChange` work with a list of values.
-- The value of each button can be of any type (`string`, `boolean`, `enum`, etc.).
+- The value of each button can be of any type (`string`, `boolean`, `enum`, etc.). Values are compared by reference, so objects must be the same instances used in the buttons.
 
 ## Usage in forms
 

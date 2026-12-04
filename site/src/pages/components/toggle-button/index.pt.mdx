@@ -49,7 +49,7 @@ Utilize o `ToggleButtonGroup` para agrupar os botões. A prop `multiple` define 
 
 - Sem `multiple`, o `value` e o `onChange` trabalham com um único valor (ou `null`, quando nada está selecionado). Clicar no botão já selecionado não faz nada, a não ser que a prop `clearable` seja informada.
 - Com `multiple`, o `value` e o `onChange` trabalham com uma lista de valores.
-- O valor de cada botão pode ser de qualquer tipo (`string`, `boolean`, `enum`, etc.).
+- O valor de cada botão pode ser de qualquer tipo (`string`, `boolean`, `enum`, etc.). Os valores são comparados por referência, então objetos precisam ser as mesmas instâncias usadas nos botões.
 
 ## Uso em formulários
 

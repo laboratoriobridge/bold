@@ -128,14 +128,3 @@ it('should switch "title" and "aria-describedby" props on target element when to
   expect(target.getAttribute('aria-describedby')).toEqual('tooltip-abc')
   expect(target.getAttribute('title')).toEqual(null)
 })
-
-it('should not set "aria-describedby" on target element when "describe" is false', async () => {
-  const { getByTestId } = await actRender(<TooltipTest describe={false} />)
-  const target = getByTestId('tooltip-inner-span')
-
-  await act(async () => {
-    fireEvent.focus(target)
-  })
-
-  expect(target.getAttribute('aria-describedby')).toEqual(null)
-})

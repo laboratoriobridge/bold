@@ -220,6 +220,31 @@ describe('buttons inside the group', () => {
     getAllByRole('button').forEach((button) => expect(button.getAttribute('disabled')).not.toBeNull())
   })
 
+  it('should keep a button disabled by the group even when it has disabled={false}', () => {
+    const { getAllByRole } = render(
+      <ToggleButtonGroup disabled>
+        <ToggleButton value='a' disabled={false}>
+          A
+        </ToggleButton>
+      </ToggleButtonGroup>
+    )
+    expect(getAllByRole('button')[0].getAttribute('disabled')).not.toBeNull()
+  })
+
+  it('should disable a button by itself when the group is enabled', () => {
+    const { getAllByRole } = render(
+      <ToggleButtonGroup disabled={false}>
+        <ToggleButton value='a' disabled>
+          A
+        </ToggleButton>
+        <ToggleButton value='b'>B</ToggleButton>
+      </ToggleButtonGroup>
+    )
+    const [a, b] = getAllByRole('button')
+    expect(a.getAttribute('disabled')).not.toBeNull()
+    expect(b.getAttribute('disabled')).toBeNull()
+  })
+
   it('should pass the "name" to the native buttons', () => {
     const { getAllByRole, container } = render(
       <ToggleButtonGroup name='question'>
@@ -253,7 +278,7 @@ describe('form control', () => {
       </ToggleButtonGroup>
     )
 
-    expect(getByText('Question')).not.toBeNull()
+    expect(getByText('Question').textContent).toEqual('Question*')
     expect(getByRole('alert').textContent).toEqual('Select an option')
   })
 

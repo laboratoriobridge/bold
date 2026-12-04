@@ -14,7 +14,6 @@ export interface TooltipProps extends PopperOptions {
   offset?: number
   container?: Element
   transitionDelay?: number
-  describe?: boolean
   children: React.ReactElement<any>
 }
 
@@ -23,7 +22,7 @@ export interface TooltipState {
 }
 
 export function Tooltip(props: TooltipProps) {
-  const { text, offset, children, style: externalStyle, transitionDelay, container, describe, ...rest } = props
+  const { text, offset, children, style: externalStyle, transitionDelay, container, ...rest } = props
   const child = React.Children.only(children)
   const { onPointerEnter, onFocus, onBlur } = child.props ?? {}
 
@@ -103,7 +102,7 @@ export function Tooltip(props: TooltipProps) {
       <RootRef rootRef={rootRef}>
         {React.cloneElement(child, {
           title: !visible ? child.props.title || text : child.props.title,
-          'aria-describedby': visible && describe ? tooltipId : undefined,
+          'aria-describedby': visible ? tooltipId : undefined,
           onPointerEnter: handlePointerEnter,
           onFocus: handleFocus,
           onBlur: handleBlur,
@@ -132,7 +131,6 @@ Tooltip.defaultProps = {
   placement: 'top',
   offset: 0.25,
   transitionDelay: 200,
-  describe: true,
 } as Partial<TooltipProps>
 
 const createStyles = (theme: Theme, { transitionDelay }: TooltipProps) => ({
