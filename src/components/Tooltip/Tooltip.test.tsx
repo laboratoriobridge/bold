@@ -169,7 +169,10 @@ it('should keep the "title" attribute set on the child element', async () => {
 
 it('should not capture pointer events on the tooltip element', async () => {
   const { getByText } = await actRender(<TooltipTest />)
-  fireEvent.focus(getByText('Testing'))
+
+  await act(async () => {
+    fireEvent.focus(getByText('Testing'))
+  })
 
   expect(document.body.querySelector('[role="tooltip"]')).toHaveStyleRule('pointer-events', 'none')
 })
