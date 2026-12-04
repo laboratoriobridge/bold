@@ -101,7 +101,6 @@ export function Tooltip(props: TooltipProps) {
     <>
       <RootRef rootRef={rootRef}>
         {React.cloneElement(child, {
-          title: !visible ? child.props.title || text : child.props.title,
           'aria-describedby': visible ? tooltipId : undefined,
           onPointerEnter: handlePointerEnter,
           onFocus: handleFocus,
@@ -138,6 +137,7 @@ const createStyles = (theme: Theme, { transitionDelay }: TooltipProps) => ({
     zIndex: theme.zIndex.tooltip,
     transition: `opacity ${transitionDelay}ms ease`,
     opacity: 0,
+    pointerEvents: 'none',
   } as CSSProperties,
   visible: {
     opacity: 1,

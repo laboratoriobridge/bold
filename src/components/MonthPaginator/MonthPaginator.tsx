@@ -99,6 +99,7 @@ export function MonthPaginator(props: MonthPaginatorProps) {
         <HFlow alignItems='center'>
           <Tooltip text={locale.calendar.previousMonth}>
             <Button
+              aria-label={locale.calendar.previousMonth}
               disabled={open}
               size='small'
               skin='ghost'
@@ -125,6 +126,7 @@ export function MonthPaginator(props: MonthPaginatorProps) {
           </Tooltip>
           <Tooltip text={locale.calendar.nextMonth}>
             <Button
+              aria-label={locale.calendar.nextMonth}
               disabled={open}
               size='small'
               skin='ghost'

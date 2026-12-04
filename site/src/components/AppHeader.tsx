@@ -41,6 +41,8 @@ export function AppHeader(props: AppHeaderProps) {
     changeLocale(lang)
   }
 
+  const switchThemeLabel = intl.formatMessage({ id: theme === lightTheme ? 'switch-to-dark' : 'switch-to-light' })
+
   return (
     <header className={classes.header}>
       <div className={classes.menuIcon}>
@@ -93,14 +95,8 @@ export function AppHeader(props: AppHeaderProps) {
           </Button>
         </Tooltip>
         <div className={classes.toolbarSeparator} />
-        <Tooltip
-          text={
-            theme === lightTheme
-              ? intl.formatMessage({ id: 'switch-to-dark' })
-              : intl.formatMessage({ id: 'switch-to-light' })
-          }
-        >
-          <Button skin='ghost' size='small' onClick={switchTheme}>
+        <Tooltip text={switchThemeLabel}>
+          <Button skin='ghost' size='small' onClick={switchTheme} aria-label={switchThemeLabel}>
             <Icon icon='lightbulbFilled' />
           </Button>
         </Tooltip>
