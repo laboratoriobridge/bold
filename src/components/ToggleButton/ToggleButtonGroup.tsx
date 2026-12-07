@@ -13,7 +13,8 @@ interface ToggleButtonGroupBaseProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'style' | 'onChange' | 'defaultValue'>,
     UseFormControlProps {
   /**
-   * Name of the native buttons of the group, to be used in forms.
+   * Name that identifies the native buttons of the group (e.g. to focus the field when there is an error).
+   * It is not submitted with the form, since the buttons are never submitted.
    */
   name?: string
 
