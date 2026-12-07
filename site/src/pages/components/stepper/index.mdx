@@ -6,9 +6,12 @@ Stepper is a visual representation of user progress through a set of steps. They
 
 ## Best practices
 
-- Display the steps sequentially in order from left to right.
+- There are two directions for the Stepper, horizontal and vertical, which can be used depending on the interface.
+  - Horizontal: displays the steps sequentially from left to right.
+  - Vertical: displays the steps sequentially from top to bottom.
 - Allow the user to return to a previous step to review their data submission.
-- When possible, use some indication of the status of the step, like when it's complete/validated, or incomplete/invalidated.
+- When possible, use some indication of the status of the step, like when it's complete/validated, incomplete/invalidated or active/inactive.
+- Using the Step Bar with dashed status along with an inactive step informs the user that the next step is conditional and unavailable.
 
 ## Step status
 
@@ -26,6 +29,10 @@ Stepper is a visual representation of user progress through a set of steps. They
       <th>Incompleted</th>
       <td>Steps not reached yet.</td>
     </tr>
+    <tr>
+      <th>Inactive</th>
+      <td>Presented when the step is conditional and only required if triggered by the user’s flow.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -36,6 +43,12 @@ Stepper is a visual representation of user progress through a set of steps. They
 The state of the stepper is manually controlled via `Step` component props.
 
 <Demo src='pages/components/stepper/StepperDefault' />
+
+### Vertical direction
+
+Use the `direction` prop to display the steps from top to bottom. The `gap` prop defines the spacing between steps in `rem`. Without it, the stepper stretches to fill the height of its parent container.
+
+<Demo src='pages/components/stepper/StepperVertical' />
 
 ### Controling state with `useStepperState` hook
 

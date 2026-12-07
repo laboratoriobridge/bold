@@ -7,7 +7,7 @@ function StepperDefaultDemo() {
       <Step status='completed' title='Completed step' />
       <Step status='active' title='Second and active step' />
       <Step title='Some incompleted step' />
-      <Step title='Last and incompleted step' />
+      <Step status='inactive' title='Last and inactive step' />
     </Stepper>
   )
 }
