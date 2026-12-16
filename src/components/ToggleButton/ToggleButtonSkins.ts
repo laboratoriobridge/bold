@@ -1,44 +1,44 @@
 import { Interpolation } from 'emotion'
 
-import { hexToRGB, Theme } from '../../styles'
+import { focusBoxShadow, hexToRGB, TextColor, Theme } from '../../styles'
 
 export type ToggleButtonSkin = 'outline' | 'ghost'
-export type ToggleButtonColor = 'blue' | 'red' | 'green'
+export type ToggleButtonColor = 'primary' | 'danger' | 'success'
 
 interface ColorTokens {
   main: string
   surface: string
   surfaceHover: string
+  focusColor: TextColor
 }
 
 const getColorTokens = (theme: Theme, color: ToggleButtonColor): ColorTokens => {
   const { pallete } = theme
 
   switch (color) {
-    case 'red':
+    case 'danger':
       return {
         main: pallete.status.danger.main,
         surface: pallete.status.danger.c90,
         surfaceHover: pallete.status.danger.c80,
+        focusColor: 'danger',
       }
-    case 'green':
+    case 'success':
       return {
         main: pallete.status.success.main,
         surface: pallete.status.success.c90,
         surfaceHover: pallete.status.success.c80,
+        focusColor: 'success',
       }
     default:
       return {
         main: pallete.primary.main,
         surface: pallete.primary.c90,
         surfaceHover: pallete.primary.c80,
+        focusColor: 'primary',
       }
   }
 }
-
-const pressedShadow = 'inset 0 1px 4px 0 rgba(0, 0, 0, 0.14), inset 0 2px 4px 0 rgba(0, 0, 0, 0.08)'
-
-const focusRing = (theme: Theme, color: string) => `0 0 0 1px ${theme.pallete.surface.main}, 0 0 0 3px ${color}`
 
 export const createBaseStyles = (theme: Theme, color: ToggleButtonColor) => {
   const tokens = getColorTokens(theme, color)
@@ -64,7 +64,7 @@ export const createBaseStyles = (theme: Theme, color: ToggleButtonColor) => {
       outline: 'none',
       transition: 'all .2s',
       '&:focus': {
-        boxShadow: focusRing(theme, tokens.main),
+        boxShadow: focusBoxShadow(theme, tokens.focusColor),
       },
       '&:disabled': {
         color: theme.pallete.gray.c80,
@@ -93,9 +93,12 @@ export const createBaseStyles = (theme: Theme, color: ToggleButtonColor) => {
   }
 }
 
+const selectedSelector = '&[aria-pressed="true"], &[aria-checked="true"]'
+
 export const createSkinStyles = (theme: Theme, skin: ToggleButtonSkin, color: ToggleButtonColor) => {
   const tokens = getColorTokens(theme, color)
-  const focusShadow = focusRing(theme, tokens.main)
+  const pressedShadow = theme.shadows.inner['10']
+  const focusShadow = focusBoxShadow(theme, tokens.focusColor)
 
   const hoverSurface = hexToRGB(theme.pallete.gray.c20, 0.1)
 
@@ -137,10 +140,7 @@ export const createSkinStyles = (theme: Theme, skin: ToggleButtonSkin, color: To
         fontWeight: 'normal',
         backgroundColor: theme.pallete.surface.main,
         ...common,
-        '&[aria-pressed="true"]': {
-          ...selected,
-          borderBottomWidth: '2px',
-        },
+        [selectedSelector]: selected,
       } as Interpolation,
     }
   }
@@ -154,7 +154,7 @@ export const createSkinStyles = (theme: Theme, skin: ToggleButtonSkin, color: To
       '&:disabled': {
         borderColor: theme.pallete.gray.c80,
       },
-      '&[aria-pressed="true"]': {
+      [selectedSelector]: {
         ...selected,
         borderColor: tokens.main,
         borderBottomWidth: '2px',

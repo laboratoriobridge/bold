@@ -16,10 +16,10 @@ it('should render correctly when selected', () => {
 it('should render correctly with ghost skin and colors', () => {
   const { container } = render(
     <>
-      <ToggleButton skin='ghost' color='red' defaultSelected>
+      <ToggleButton skin='ghost' color='danger' defaultSelected>
         Red
       </ToggleButton>
-      <ToggleButton skin='ghost' color='green' defaultSelected>
+      <ToggleButton skin='ghost' color='success' defaultSelected>
         Green
       </ToggleButton>
     </>

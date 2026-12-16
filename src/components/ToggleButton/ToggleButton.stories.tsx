@@ -44,13 +44,13 @@ export const Colors = () => (
   <VFlow>
     {(['outline', 'ghost'] as const).map((skin) => (
       <HFlow key={skin}>
-        <ToggleButton skin={skin} color='blue' defaultSelected>
+        <ToggleButton skin={skin} color='primary' defaultSelected>
           Blue
         </ToggleButton>
-        <ToggleButton skin={skin} color='red' defaultSelected>
+        <ToggleButton skin={skin} color='danger' defaultSelected>
           Red
         </ToggleButton>
-        <ToggleButton skin={skin} color='green' defaultSelected>
+        <ToggleButton skin={skin} color='success' defaultSelected>
           Green
         </ToggleButton>
       </HFlow>
@@ -110,7 +110,7 @@ export const FormattingToolbar = () => (
 )
 
 export const GhostGroup = () => (
-  <ToggleButtonGroup skin='ghost' color='green' multiple defaultValue={['b']} aria-label='Options'>
+  <ToggleButtonGroup skin='ghost' color='success' multiple defaultValue={['b']} aria-label='Options'>
     <ToggleButton value='a'>Option A</ToggleButton>
     <ToggleButton value='b'>Option B</ToggleButton>
     <ToggleButton value='c' disabled>

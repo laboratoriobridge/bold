@@ -4,10 +4,10 @@ import React from 'react'
 import { ToggleButton } from './ToggleButton'
 import { ToggleButtonGroup } from './ToggleButtonGroup'
 
-const pressed = (el: Element) => el.getAttribute('aria-pressed')
+const pressed = (el: Element) => el.getAttribute('aria-checked') ?? el.getAttribute('aria-pressed')
 
 const arrow = (container: HTMLElement, key: 'ArrowRight' | 'ArrowLeft') =>
-  fireEvent.keyDown(container.querySelector('[role="group"]'), { key })
+  fireEvent.keyDown(container.querySelector('[role="group"], [role="radiogroup"]'), { key })
 
 it('should render correctly', () => {
   const { container } = render(
@@ -21,7 +21,7 @@ it('should render correctly', () => {
 
 it('should pass skin and color down to buttons', () => {
   const { container } = render(
-    <ToggleButtonGroup skin='ghost' color='red' defaultValue='a'>
+    <ToggleButtonGroup skin='ghost' color='danger' defaultValue='a'>
       <ToggleButton value='a'>A</ToggleButton>
     </ToggleButtonGroup>
   )
@@ -30,7 +30,7 @@ it('should pass skin and color down to buttons', () => {
 
 it('should accept HTML div props', () => {
   const { container } = render(<ToggleButtonGroup id='test' />)
-  expect(container.querySelector('[role="group"]').getAttribute('id')).toEqual('test')
+  expect(container.querySelector('[role="radiogroup"]').getAttribute('id')).toEqual('test')
 })
 
 describe('single selection', () => {
@@ -42,7 +42,7 @@ describe('single selection', () => {
         <ToggleButton value='b'>B</ToggleButton>
       </ToggleButtonGroup>
     )
-    const [a, b] = getAllByRole('button')
+    const [a, b] = getAllByRole('radio')
 
     fireEvent.click(a)
     expect(onChange).toHaveBeenLastCalledWith('a')
@@ -61,7 +61,7 @@ describe('single selection', () => {
         <ToggleButton value='b'>B</ToggleButton>
       </ToggleButtonGroup>
     )
-    const [a] = getAllByRole('button')
+    const [a] = getAllByRole('radio')
 
     fireEvent.click(a)
     expect(onChange).not.toHaveBeenCalled()
@@ -76,7 +76,7 @@ describe('single selection', () => {
         <ToggleButton value='b'>B</ToggleButton>
       </ToggleButtonGroup>
     )
-    const [a] = getAllByRole('button')
+    const [a] = getAllByRole('radio')
 
     fireEvent.click(a)
     expect(onChange).toHaveBeenCalledWith(null)
@@ -91,7 +91,7 @@ describe('single selection', () => {
         <ToggleButton value={false}>No</ToggleButton>
       </ToggleButtonGroup>
     )
-    const [yes, no] = getAllByRole('button')
+    const [yes, no] = getAllByRole('radio')
 
     fireEvent.click(no)
     expect(onChange).toHaveBeenLastCalledWith(false)
@@ -133,7 +133,7 @@ describe('controlled', () => {
   it('should follow the "value" prop', () => {
     const onChange = jest.fn()
     const { getAllByRole, rerender } = render(renderGroup('a', onChange))
-    const [a, b] = getAllByRole('button')
+    const [a, b] = getAllByRole('radio')
 
     fireEvent.click(b)
     expect(onChange).toHaveBeenCalledWith('b')
@@ -145,13 +145,13 @@ describe('controlled', () => {
 
   it.each([undefined, null, ''])('should render nothing selected for the empty value %p', (empty) => {
     const { getAllByRole } = render(renderGroup(empty))
-    getAllByRole('button').forEach((button) => expect(pressed(button)).toEqual('false'))
+    getAllByRole('radio').forEach((button) => expect(pressed(button)).toEqual('false'))
   })
 
   it.each([undefined, null, ''])('should clear the selection when the value goes back to %p (form reset)', (empty) => {
     const onChange = jest.fn()
     const { getAllByRole, rerender } = render(renderGroup(empty, onChange))
-    const [a, b] = getAllByRole('button')
+    const [a, b] = getAllByRole('radio')
 
     fireEvent.click(a)
     rerender(renderGroup('a', onChange))
@@ -163,7 +163,7 @@ describe('controlled', () => {
 
   it('should stay controlled when the value is undefined (does not fall back to the internal state)', () => {
     const { getAllByRole } = render(renderGroup(undefined))
-    const [a] = getAllByRole('button')
+    const [a] = getAllByRole('radio')
 
     fireEvent.click(a)
     expect(pressed(a)).toEqual('false')
@@ -191,7 +191,7 @@ describe('buttons inside the group', () => {
       </ToggleButtonGroup>
     )
 
-    fireEvent.click(getByRole('button'))
+    fireEvent.click(getByRole('radio'))
     expect(onGroupChange).toHaveBeenCalledWith('a')
     expect(onButtonChange).not.toHaveBeenCalled()
   })
@@ -206,7 +206,7 @@ describe('buttons inside the group', () => {
       </ToggleButtonGroup>
     )
 
-    fireEvent.click(getByRole('button'))
+    fireEvent.click(getByRole('radio'))
     expect(onChange).not.toHaveBeenCalled()
   })
 
@@ -217,7 +217,7 @@ describe('buttons inside the group', () => {
         <ToggleButton value='b'>B</ToggleButton>
       </ToggleButtonGroup>
     )
-    getAllByRole('button').forEach((button) => expect(button.getAttribute('disabled')).not.toBeNull())
+    getAllByRole('radio').forEach((button) => expect(button.getAttribute('disabled')).not.toBeNull())
   })
 
   it('should keep a button disabled by the group even when it has disabled={false}', () => {
@@ -228,7 +228,7 @@ describe('buttons inside the group', () => {
         </ToggleButton>
       </ToggleButtonGroup>
     )
-    expect(getAllByRole('button')[0].getAttribute('disabled')).not.toBeNull()
+    expect(getAllByRole('radio')[0].getAttribute('disabled')).not.toBeNull()
   })
 
   it('should disable a button by itself when the group is enabled', () => {
@@ -240,7 +240,7 @@ describe('buttons inside the group', () => {
         <ToggleButton value='b'>B</ToggleButton>
       </ToggleButtonGroup>
     )
-    const [a, b] = getAllByRole('button')
+    const [a, b] = getAllByRole('radio')
     expect(a.getAttribute('disabled')).not.toBeNull()
     expect(b.getAttribute('disabled')).toBeNull()
   })
@@ -253,9 +253,9 @@ describe('buttons inside the group', () => {
       </ToggleButtonGroup>
     )
 
-    getAllByRole('button').forEach((button) => expect(button.getAttribute('name')).toEqual('question'))
+    getAllByRole('radio').forEach((button) => expect(button.getAttribute('name')).toEqual('question'))
     expect(container.querySelectorAll('button[name="question"]')).toHaveLength(2)
-    expect(container.querySelector('[role="group"]').getAttribute('name')).toBeNull()
+    expect(container.querySelector('[role="radiogroup"]').getAttribute('name')).toBeNull()
   })
 
   it('should always have type="button", even when the field spreads another type', () => {
@@ -266,7 +266,7 @@ describe('buttons inside the group', () => {
         </ToggleButton>
       </ToggleButtonGroup>
     )
-    expect(getByRole('button').getAttribute('type')).toEqual('button')
+    expect(getByRole('radio').getAttribute('type')).toEqual('button')
   })
 })
 
@@ -288,7 +288,7 @@ describe('form control', () => {
         <ToggleButton value='a'>A</ToggleButton>
       </ToggleButtonGroup>
     )
-    const group = getByRole('group')
+    const group = getByRole('radiogroup')
 
     expect(group.getAttribute('aria-labelledby')).toEqual(getByText('Question').id)
     expect(group.getAttribute('aria-invalid')).toEqual('true')
@@ -302,8 +302,8 @@ describe('form control', () => {
       </ToggleButtonGroup>
     )
 
-    expect(getByRole('group').getAttribute('label')).toBeNull()
-    expect(getByRole('group').getAttribute('error')).toBeNull()
+    expect(getByRole('radiogroup').getAttribute('label')).toBeNull()
+    expect(getByRole('radiogroup').getAttribute('error')).toBeNull()
   })
 })
 
@@ -311,7 +311,7 @@ describe('focus events', () => {
   it('should call onFocus and onBlur only when entering and leaving the group', () => {
     const onFocus = jest.fn()
     const onBlur = jest.fn()
-    const { getAllByRole, container } = render(
+    const { getAllByRole, getByText, container } = render(
       <div>
         <ToggleButtonGroup onFocus={onFocus} onBlur={onBlur}>
           <ToggleButton value='a'>A</ToggleButton>
@@ -320,7 +320,8 @@ describe('focus events', () => {
         <button>Outside</button>
       </div>
     )
-    const [a, b, outside] = getAllByRole('button')
+    const [a, b] = getAllByRole('radio')
+    const outside = getByText('Outside')
 
     a.focus()
     expect(onFocus).toHaveBeenCalledTimes(1)
@@ -367,7 +368,7 @@ describe('tab order', () => {
         <ToggleButton value='c'>C</ToggleButton>
       </ToggleButtonGroup>
     )
-    const [a, b, c] = getAllByRole('button')
+    const [a, b, c] = getAllByRole('radio')
 
     expect(tabIndexes(container)).toEqual(['0', '-1', '-1'])
 
@@ -391,7 +392,7 @@ describe('tab order', () => {
         <ToggleButton value='b'>B</ToggleButton>
       </ToggleButtonGroup>
     )
-    const [, b] = getAllByRole('button')
+    const [, b] = getAllByRole('radio')
 
     b.focus()
     fireEvent.click(b)
@@ -424,7 +425,7 @@ describe('tab order', () => {
 
   it('should keep the tab stop on the focused button when others change', () => {
     const { container, rerender, getAllByRole } = render(createGroup({}))
-    getAllByRole('button')[2].focus()
+    getAllByRole('radio')[2].focus()
     expect(tabIndexes(container)).toEqual(['-1', '-1', '0'])
 
     rerender(createGroup({ aDisabled: true }))
@@ -446,5 +447,107 @@ describe('tab order', () => {
     await new Promise((resolve) => setTimeout(resolve, 0))
 
     expect(tabIndexes(container)).toEqual(['-1', '0', '-1'])
+  })
+})
+
+describe('semantics', () => {
+  it('should be a radio group of radios in single selection', () => {
+    const { getByRole, getAllByRole, queryByRole } = render(
+      <ToggleButtonGroup defaultValue='a'>
+        <ToggleButton value='a'>A</ToggleButton>
+        <ToggleButton value='b'>B</ToggleButton>
+      </ToggleButtonGroup>
+    )
+    const [a, b] = getAllByRole('radio')
+
+    expect(getByRole('radiogroup')).not.toBeNull()
+    expect(queryByRole('group')).toBeNull()
+    expect([a.getAttribute('aria-checked'), b.getAttribute('aria-checked')]).toEqual(['true', 'false'])
+    expect(a.getAttribute('aria-pressed')).toBeNull()
+
+    fireEvent.click(b)
+    expect([a.getAttribute('aria-checked'), b.getAttribute('aria-checked')]).toEqual(['false', 'true'])
+  })
+
+  it('should be a group of toggle buttons in multiple selection', () => {
+    const { getByRole, getAllByRole, queryByRole } = render(
+      <ToggleButtonGroup multiple defaultValue={['a']}>
+        <ToggleButton value='a'>A</ToggleButton>
+        <ToggleButton value='b'>B</ToggleButton>
+      </ToggleButtonGroup>
+    )
+    const [a, b] = getAllByRole('button')
+
+    expect(getByRole('group')).not.toBeNull()
+    expect(queryByRole('radiogroup')).toBeNull()
+    expect([a.getAttribute('aria-pressed'), b.getAttribute('aria-pressed')]).toEqual(['true', 'false'])
+    expect(a.getAttribute('aria-checked')).toBeNull()
+    expect(a.getAttribute('role')).toBeNull()
+  })
+
+  it('should keep the buttons in the tab order of the group in single selection', () => {
+    const { container } = render(
+      <ToggleButtonGroup>
+        <ToggleButton value='a'>A</ToggleButton>
+        <ToggleButton value='b'>B</ToggleButton>
+      </ToggleButtonGroup>
+    )
+    const tabIndexes = Array.from(container.querySelectorAll('button')).map((button) => button.getAttribute('tabindex'))
+    expect(tabIndexes).toEqual(['0', '-1'])
+  })
+})
+
+describe('order of the values', () => {
+  it('should return the values in the order of the buttons, not in the order of the clicks', () => {
+    const onChange = jest.fn()
+    const { getAllByRole } = render(
+      <ToggleButtonGroup multiple onChange={onChange}>
+        <ToggleButton value='a'>A</ToggleButton>
+        <ToggleButton value='b'>B</ToggleButton>
+        <ToggleButton value='c'>C</ToggleButton>
+      </ToggleButtonGroup>
+    )
+    const [a, b, c] = getAllByRole('button')
+
+    fireEvent.click(c)
+    fireEvent.click(a)
+    expect(onChange).toHaveBeenLastCalledWith(['a', 'c'])
+
+    fireEvent.click(b)
+    expect(onChange).toHaveBeenLastCalledWith(['a', 'b', 'c'])
+  })
+
+  it('should follow the order of the buttons when they are reordered', () => {
+    const onChange = jest.fn()
+    const renderGroup = (values: string[]) => (
+      <ToggleButtonGroup multiple onChange={onChange} defaultValue={['b']}>
+        {values.map((v) => (
+          <ToggleButton key={v} value={v}>
+            {v}
+          </ToggleButton>
+        ))}
+      </ToggleButtonGroup>
+    )
+    const { getByText, rerender } = render(renderGroup(['a', 'b']))
+
+    rerender(renderGroup(['b', 'a']))
+    fireEvent.click(getByText('a'))
+    expect(onChange).toHaveBeenLastCalledWith(['b', 'a'])
+  })
+
+  it('should sort values that are objects', () => {
+    const [x, y] = [{ id: 1 }, { id: 2 }]
+    const onChange = jest.fn()
+    const { getAllByRole } = render(
+      <ToggleButtonGroup<{ id: number }> multiple onChange={onChange}>
+        <ToggleButton value={x}>X</ToggleButton>
+        <ToggleButton value={y}>Y</ToggleButton>
+      </ToggleButtonGroup>
+    )
+    const [bx, by] = getAllByRole('button')
+
+    fireEvent.click(by)
+    fireEvent.click(bx)
+    expect(onChange).toHaveBeenLastCalledWith([x, y])
   })
 })

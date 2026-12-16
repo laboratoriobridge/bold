@@ -4,13 +4,13 @@ import React from 'react'
 function ToggleButtonColors() {
   return (
     <HFlow>
-      <ToggleButton color='blue' defaultSelected>
+      <ToggleButton color='primary' defaultSelected>
         Blue
       </ToggleButton>
-      <ToggleButton color='red' defaultSelected>
+      <ToggleButton color='danger' defaultSelected>
         Red
       </ToggleButton>
-      <ToggleButton color='green' defaultSelected>
+      <ToggleButton color='success' defaultSelected>
         Green
       </ToggleButton>
     </HFlow>

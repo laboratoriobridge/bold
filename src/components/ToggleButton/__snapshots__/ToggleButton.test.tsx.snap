@@ -39,7 +39,7 @@ exports[`should render correctly 1`] = `
 }
 
 .emotion-1:focus {
-  box-shadow: 0 0 0 1px #FFFFFF,0 0 0 3px #0069D0;
+  box-shadow: 0 0 0 2px #F0F0F5,0 0 0 4px #0069D0;
 }
 
 .emotion-1:disabled {
@@ -57,14 +57,15 @@ exports[`should render correctly 1`] = `
 }
 
 .emotion-1:not(:disabled):active:focus {
-  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 1px #FFFFFF,0 0 0 3px #0069D0;
+  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 2px #F0F0F5,0 0 0 4px #0069D0;
 }
 
 .emotion-1:disabled {
   border-color: #D3D4DD;
 }
 
-.emotion-1[aria-pressed="true"] {
+.emotion-1[aria-pressed="true"],
+.emotion-1[aria-checked="true"] {
   color: #0069D0;
   background-color: #ECF0FF;
   font-weight: bold;
@@ -72,20 +73,24 @@ exports[`should render correctly 1`] = `
   border-bottom-width: 2px;
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):hover {
+.emotion-1[aria-pressed="true"]:not(:disabled):hover,
+.emotion-1[aria-checked="true"]:not(:disabled):hover {
   background-color: #C5D4FF;
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):active {
+.emotion-1[aria-pressed="true"]:not(:disabled):active,
+.emotion-1[aria-checked="true"]:not(:disabled):active {
   background-color: #ECF0FF;
   box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08);
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):active:focus {
-  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 1px #FFFFFF,0 0 0 3px #0069D0;
+.emotion-1[aria-pressed="true"]:not(:disabled):active:focus,
+.emotion-1[aria-checked="true"]:not(:disabled):active:focus {
+  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 2px #F0F0F5,0 0 0 4px #0069D0;
 }
 
-.emotion-1[aria-pressed="true"]:disabled {
+.emotion-1[aria-pressed="true"]:disabled,
+.emotion-1[aria-checked="true"]:disabled {
   color: #C5D4FF;
   border-color: #C5D4FF;
 }
@@ -172,7 +177,7 @@ exports[`should render correctly when selected 1`] = `
 }
 
 .emotion-1:focus {
-  box-shadow: 0 0 0 1px #FFFFFF,0 0 0 3px #0069D0;
+  box-shadow: 0 0 0 2px #F0F0F5,0 0 0 4px #0069D0;
 }
 
 .emotion-1:disabled {
@@ -190,14 +195,15 @@ exports[`should render correctly when selected 1`] = `
 }
 
 .emotion-1:not(:disabled):active:focus {
-  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 1px #FFFFFF,0 0 0 3px #0069D0;
+  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 2px #F0F0F5,0 0 0 4px #0069D0;
 }
 
 .emotion-1:disabled {
   border-color: #D3D4DD;
 }
 
-.emotion-1[aria-pressed="true"] {
+.emotion-1[aria-pressed="true"],
+.emotion-1[aria-checked="true"] {
   color: #0069D0;
   background-color: #ECF0FF;
   font-weight: bold;
@@ -205,20 +211,24 @@ exports[`should render correctly when selected 1`] = `
   border-bottom-width: 2px;
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):hover {
+.emotion-1[aria-pressed="true"]:not(:disabled):hover,
+.emotion-1[aria-checked="true"]:not(:disabled):hover {
   background-color: #C5D4FF;
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):active {
+.emotion-1[aria-pressed="true"]:not(:disabled):active,
+.emotion-1[aria-checked="true"]:not(:disabled):active {
   background-color: #ECF0FF;
   box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08);
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):active:focus {
-  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 1px #FFFFFF,0 0 0 3px #0069D0;
+.emotion-1[aria-pressed="true"]:not(:disabled):active:focus,
+.emotion-1[aria-checked="true"]:not(:disabled):active:focus {
+  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 2px #F0F0F5,0 0 0 4px #0069D0;
 }
 
-.emotion-1[aria-pressed="true"]:disabled {
+.emotion-1[aria-pressed="true"]:disabled,
+.emotion-1[aria-checked="true"]:disabled {
   color: #C5D4FF;
   border-color: #C5D4FF;
 }
@@ -331,7 +341,7 @@ exports[`should render correctly with ghost skin and colors 1`] = `
 }
 
 .emotion-1:focus {
-  box-shadow: 0 0 0 1px #FFFFFF,0 0 0 3px #D01E29;
+  box-shadow: 0 0 0 2px #F0F0F5,0 0 0 4px #D01E29;
 }
 
 .emotion-1:disabled {
@@ -349,30 +359,34 @@ exports[`should render correctly with ghost skin and colors 1`] = `
 }
 
 .emotion-1:not(:disabled):active:focus {
-  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 1px #FFFFFF,0 0 0 3px #D01E29;
+  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 2px #F0F0F5,0 0 0 4px #D01E29;
 }
 
-.emotion-1[aria-pressed="true"] {
+.emotion-1[aria-pressed="true"],
+.emotion-1[aria-checked="true"] {
   color: #D01E29;
   background-color: #FEECED;
   font-weight: bold;
-  border-bottom-width: 2px;
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):hover {
+.emotion-1[aria-pressed="true"]:not(:disabled):hover,
+.emotion-1[aria-checked="true"]:not(:disabled):hover {
   background-color: #FAC8C9;
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):active {
+.emotion-1[aria-pressed="true"]:not(:disabled):active,
+.emotion-1[aria-checked="true"]:not(:disabled):active {
   background-color: #FEECED;
   box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08);
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):active:focus {
-  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 1px #FFFFFF,0 0 0 3px #D01E29;
+.emotion-1[aria-pressed="true"]:not(:disabled):active:focus,
+.emotion-1[aria-checked="true"]:not(:disabled):active:focus {
+  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 2px #F0F0F5,0 0 0 4px #D01E29;
 }
 
-.emotion-1[aria-pressed="true"]:disabled {
+.emotion-1[aria-pressed="true"]:disabled,
+.emotion-1[aria-checked="true"]:disabled {
   color: #FAC8C9;
 }
 
@@ -413,7 +427,7 @@ exports[`should render correctly with ghost skin and colors 1`] = `
 }
 
 .emotion-3:focus {
-  box-shadow: 0 0 0 1px #FFFFFF,0 0 0 3px #217B00;
+  box-shadow: 0 0 0 2px #F0F0F5,0 0 0 4px #217B00;
 }
 
 .emotion-3:disabled {
@@ -431,30 +445,34 @@ exports[`should render correctly with ghost skin and colors 1`] = `
 }
 
 .emotion-3:not(:disabled):active:focus {
-  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 1px #FFFFFF,0 0 0 3px #217B00;
+  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 2px #F0F0F5,0 0 0 4px #217B00;
 }
 
-.emotion-3[aria-pressed="true"] {
+.emotion-3[aria-pressed="true"],
+.emotion-3[aria-checked="true"] {
   color: #217B00;
   background-color: #E1F6DF;
   font-weight: bold;
-  border-bottom-width: 2px;
 }
 
-.emotion-3[aria-pressed="true"]:not(:disabled):hover {
+.emotion-3[aria-pressed="true"]:not(:disabled):hover,
+.emotion-3[aria-checked="true"]:not(:disabled):hover {
   background-color: #9DE695;
 }
 
-.emotion-3[aria-pressed="true"]:not(:disabled):active {
+.emotion-3[aria-pressed="true"]:not(:disabled):active,
+.emotion-3[aria-checked="true"]:not(:disabled):active {
   background-color: #E1F6DF;
   box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08);
 }
 
-.emotion-3[aria-pressed="true"]:not(:disabled):active:focus {
-  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 1px #FFFFFF,0 0 0 3px #217B00;
+.emotion-3[aria-pressed="true"]:not(:disabled):active:focus,
+.emotion-3[aria-checked="true"]:not(:disabled):active:focus {
+  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 2px #F0F0F5,0 0 0 4px #217B00;
 }
 
-.emotion-3[aria-pressed="true"]:disabled {
+.emotion-3[aria-pressed="true"]:disabled,
+.emotion-3[aria-checked="true"]:disabled {
   color: #9DE695;
 }
 
@@ -525,7 +543,7 @@ exports[`should render icon-only variant with aria-label 1`] = `
 }
 
 .emotion-1:focus {
-  box-shadow: 0 0 0 1px #FFFFFF,0 0 0 3px #0069D0;
+  box-shadow: 0 0 0 2px #F0F0F5,0 0 0 4px #0069D0;
 }
 
 .emotion-1:disabled {
@@ -543,14 +561,15 @@ exports[`should render icon-only variant with aria-label 1`] = `
 }
 
 .emotion-1:not(:disabled):active:focus {
-  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 1px #FFFFFF,0 0 0 3px #0069D0;
+  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 2px #F0F0F5,0 0 0 4px #0069D0;
 }
 
 .emotion-1:disabled {
   border-color: #D3D4DD;
 }
 
-.emotion-1[aria-pressed="true"] {
+.emotion-1[aria-pressed="true"],
+.emotion-1[aria-checked="true"] {
   color: #0069D0;
   background-color: #ECF0FF;
   font-weight: bold;
@@ -558,20 +577,24 @@ exports[`should render icon-only variant with aria-label 1`] = `
   border-bottom-width: 2px;
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):hover {
+.emotion-1[aria-pressed="true"]:not(:disabled):hover,
+.emotion-1[aria-checked="true"]:not(:disabled):hover {
   background-color: #C5D4FF;
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):active {
+.emotion-1[aria-pressed="true"]:not(:disabled):active,
+.emotion-1[aria-checked="true"]:not(:disabled):active {
   background-color: #ECF0FF;
   box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08);
 }
 
-.emotion-1[aria-pressed="true"]:not(:disabled):active:focus {
-  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 1px #FFFFFF,0 0 0 3px #0069D0;
+.emotion-1[aria-pressed="true"]:not(:disabled):active:focus,
+.emotion-1[aria-checked="true"]:not(:disabled):active:focus {
+  box-shadow: inset 0 1px 4px 0 rgba(0,0,0,0.14),inset 0 2px 4px 0 rgba(0,0,0,0.08),0 0 0 2px #F0F0F5,0 0 0 4px #0069D0;
 }
 
-.emotion-1[aria-pressed="true"]:disabled {
+.emotion-1[aria-pressed="true"]:disabled,
+.emotion-1[aria-checked="true"]:disabled {
   color: #C5D4FF;
   border-color: #C5D4FF;
 }

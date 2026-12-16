@@ -7,8 +7,10 @@ export interface ToggleButtonGroupContextValue {
   skin?: ToggleButtonSkin
   color?: ToggleButtonColor
   disabled?: boolean
+  multiple: boolean
   isSelected(value: unknown): boolean
   toggle(value: unknown): void
+  register(element: Element, value: unknown): () => void
 }
 
 export const ToggleButtonGroupContext = React.createContext<ToggleButtonGroupContextValue | null>(null)

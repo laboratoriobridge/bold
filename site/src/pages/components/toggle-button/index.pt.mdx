@@ -39,16 +39,16 @@ A variação com ícone pode ser utilizada em cenários ainda mais densos e tamb
 
 ## Temas
 
-O estado selecionado do toggle button pode ser utilizado com três versões: azul, vermelha e verde. Sua utilização deve levar em consideração o objetivo da comunicação com o usuário. Utilize apenas uma cor no mesmo grupo de ações. Se estiver com dúvida, utilize a versão padrão em azul.
+O estado selecionado do toggle button pode ser utilizado com três versões: azul, vermelha e verde. Sua utilização deve levar em consideração o objetivo da comunicação com o usuário. Utilize apenas uma cor no mesmo grupo de ações. Se estiver com dúvida, utilize a versão padrão em azul. A prop `color` aceita `primary` (padrão), `danger` e `success`, que seguem as cores do tema (azul, vermelho e verde no tema padrão).
 
 <Demo src='pages/components/toggle-button/ToggleButtonColors' />
 
-## Multiseleção
+## Multisseleção
 
 Utilize o `ToggleButtonGroup` para agrupar os botões. A prop `multiple` define se mais de um botão pode ser selecionado ao mesmo tempo.
 
 - Sem `multiple`, o `value` e o `onChange` trabalham com um único valor (ou `null`, quando nada está selecionado). Clicar no botão já selecionado não faz nada, a não ser que a prop `clearable` seja informada.
-- Com `multiple`, o `value` e o `onChange` trabalham com uma lista de valores.
+- Com `multiple`, o `value` e o `onChange` trabalham com uma lista de valores, na mesma ordem dos botões.
 - O valor de cada botão pode ser de qualquer tipo (`string`, `boolean`, `enum`, etc.). Os valores são comparados por referência, então objetos precisam ser as mesmas instâncias usadas nos botões.
 
 ## Uso em formulários
@@ -61,7 +61,7 @@ Os eventos `onFocus` e `onBlur` são disparados apenas quando o foco entra ou sa
 
 | Estado   | Descrição                                                                                    |
 | -------- | -------------------------------------------------------------------------------------------- |
-| Rest     | Estado padrão/inativo do componente, quando o botão não está sendo interagido pelo usuário.  |
+| Rest     | Estado padrão/inativo do componente, quando o usuário não está interagindo com o botão.      |
 | Hover    | Acontece quando o usuário passa o mouse por cima do componente, antes de executar a ação.    |
 | Focus    | Indica qual componente está focado e poderá ser acionado pelo teclado.                       |
 | Disabled | Ocorre quando a ação não está disponível para o usuário. Vale para o padrão e o selecionado. |
@@ -70,7 +70,7 @@ Os eventos `onFocus` e `onBlur` são disparados apenas quando o foco entra ou sa
 ## Acessibilidade
 
 - Quando o toggle exibe apenas um ícone (sem texto visível), é obrigatório fornecer um `aria-label` descritivo (ex.: `aria-label="Negrito"`, não apenas o ícone "B").
-- O `aria-pressed` comunica o estado atual do botão.
+- Sem `multiple`, o grupo é anunciado como um grupo de rádio e cada botão como um rádio, com o `aria-checked`. Com `multiple`, é um grupo de botões de alternância que usam o `aria-pressed`.
 - Navegação por teclado: `Tab` move o foco para o grupo (e do grupo para o próximo elemento focável), as setas `←` `→` navegam entre os toggles do grupo e `Space`/`Enter` ativam/desativam o toggle focado. Botões desabilitados saem da ordem de tabulação.
-- O estado selecionado não depende apenas de cor: a superfície, o peso da fonte e a borda também mudam.
+- O estado selecionado não depende apenas de cor: no skin `outline`, a superfície e a borda também mudam; no skin `ghost`, a superfície e o peso da fonte também mudam.
 - Cada toggle tem área de toque mínima de 24×24px (WCAG 2.5.8) e os toggles de um grupo têm no mínimo 8px de espaçamento entre si.

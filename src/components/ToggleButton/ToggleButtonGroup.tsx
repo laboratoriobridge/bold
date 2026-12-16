@@ -1,4 +1,4 @@
-import React, { CSSProperties, useCallback, useEffect, useMemo, useState } from 'react'
+import React, { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { useFormControl, UseFormControlProps } from '../../hooks/useFormControl'
 import { useRovingTabIndex } from '../../hooks/useRovingTabIndex'
@@ -90,6 +90,9 @@ type InternalProps<T> = ToggleButtonGroupBaseProps & {
   onChange?(value: T | T[] | null): void
 }
 
+const buttonSelector = 'button[aria-pressed], button[aria-checked]'
+const enabledButtonSelector = 'button[aria-pressed]:not(:disabled), button[aria-checked]:not(:disabled)'
+
 function toArray<T>(value: T | T[] | null | undefined | ''): T[] {
   if (Array.isArray(value)) {
     return value
@@ -123,43 +126,8 @@ export function ToggleButtonGroup<T = string>(props: ToggleButtonGroupProps<T>) 
   const [innerValue, setInnerValue] = useState<T[]>(() => toArray(defaultValue))
   const currentValue = isControlled ? toArray(value) : innerValue
 
-  const toggle = useCallback(
-    (buttonValue: T) => {
-      const isSelected = currentValue.includes(buttonValue)
-
-      if (!multiple && isSelected && !clearable) {
-        return
-      }
-
-      let next: T[]
-      if (multiple) {
-        next = isSelected ? currentValue.filter((v) => v !== buttonValue) : [...currentValue, buttonValue]
-      } else {
-        next = isSelected ? [] : [buttonValue]
-      }
-
-      if (!isControlled) {
-        setInnerValue(next)
-      }
-      onChange?.(multiple ? next : next[0] ?? null)
-    },
-    [currentValue, multiple, clearable, onChange, isControlled]
-  )
-
-  const context = useMemo<ToggleButtonGroupContextValue>(
-    () => ({
-      name,
-      skin,
-      color,
-      disabled,
-      isSelected: (buttonValue) => currentValue.includes(buttonValue as T),
-      toggle,
-    }),
-    [name, skin, color, disabled, currentValue, toggle]
-  )
-
   const getItems = useCallback(
-    (root: HTMLElement) => Array.from(root.querySelectorAll<HTMLElement>('button[aria-pressed]:not(:disabled)')),
+    (root: HTMLElement) => Array.from(root.querySelectorAll<HTMLElement>(enabledButtonSelector)),
     []
   )
 
@@ -170,17 +138,82 @@ export function ToggleButtonGroup<T = string>(props: ToggleButtonGroupProps<T>) 
     wrapAround: true,
   })
 
+  const buttons = useRef(new Map<Element, unknown>())
+
+  const register = useCallback((element: Element, buttonValue: unknown) => {
+    buttons.current.set(element, buttonValue)
+    return () => {
+      buttons.current.delete(element)
+    }
+  }, [])
+
+  const sortByButtonOrder = useCallback(
+    (values: T[]): T[] => {
+      const root: HTMLElement | undefined = rootRef.current
+      if (!root) {
+        return values
+      }
+
+      const order = Array.from(root.querySelectorAll('button'))
+        .filter((button) => buttons.current.has(button))
+        .map((button) => buttons.current.get(button))
+      const rank = (v: T) => (order.includes(v) ? order.indexOf(v) : order.length)
+
+      return [...values].sort((a, b) => rank(a) - rank(b))
+    },
+    [rootRef]
+  )
+
+  const toggle = useCallback(
+    (buttonValue: T) => {
+      const isSelected = currentValue.includes(buttonValue)
+
+      if (!multiple && isSelected && !clearable) {
+        return
+      }
+
+      let next: T[]
+      if (multiple) {
+        next = sortByButtonOrder(
+          isSelected ? currentValue.filter((v) => v !== buttonValue) : [...currentValue, buttonValue]
+        )
+      } else {
+        next = isSelected ? [] : [buttonValue]
+      }
+
+      if (!isControlled) {
+        setInnerValue(next)
+      }
+      onChange?.(multiple ? next : next[0] ?? null)
+    },
+    [currentValue, multiple, clearable, onChange, isControlled, sortByButtonOrder]
+  )
+
+  const context = useMemo<ToggleButtonGroupContextValue>(
+    () => ({
+      name,
+      skin,
+      color,
+      disabled,
+      multiple: !!multiple,
+      isSelected: (buttonValue) => currentValue.includes(buttonValue as T),
+      toggle,
+      register,
+    }),
+    [name, skin, color, disabled, multiple, currentValue, toggle, register]
+  )
+
   const syncTabIndex = useCallback(() => {
     const root: HTMLElement | undefined = rootRef.current
     if (!root) {
       return
     }
 
-    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('button[aria-pressed]'))
-    const enabled = buttons.filter((button) => !button.disabled)
+    const items = Array.from(root.querySelectorAll<HTMLButtonElement>(buttonSelector))
+    const enabled = items.filter((button) => !button.disabled)
     const active = enabled.find((button) => button.getAttribute('tabindex') === '0') ?? enabled[0]
 
-    buttons.forEach((button) => button.setAttribute('tabindex', button === active ? '0' : '-1'))
+    items.forEach((button) => button.setAttribute('tabindex', button === active ? '0' : '-1'))
   }, [rootRef])
 
   useEffect(() => syncTabIndex())
@@ -207,7 +240,7 @@ export function ToggleButtonGroup<T = string>(props: ToggleButtonGroupProps<T>) 
       <FormControl {...getFormControlProps()}>
         <div
           ref={rootRef}
-          role='group'
+          role={multiple ? 'group' : 'radiogroup'}
           className={css(classes.root, style)}
           {...getInputProps()}
           {...rest}

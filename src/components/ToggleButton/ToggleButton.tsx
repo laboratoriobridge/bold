@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 
 import { ExternalStyles, useStyles } from '../../styles'
 import { Omit } from '../../util'
@@ -11,7 +11,8 @@ import { createBaseStyles, createSkinStyles, ToggleButtonColor, ToggleButtonSkin
 interface ToggleButtonBaseProps<T>
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'style' | 'onChange' | 'value' | 'color' | 'children'> {
   /**
-   * Identifies the button inside a `ToggleButtonGroup`.
+   * Identifies the button inside a `ToggleButtonGroup`. Required in a group: without it, the button keeps
+   * its own state and the group ignores it.
    */
   value?: T
 
@@ -33,13 +34,13 @@ interface ToggleButtonBaseProps<T>
 
   /**
    * Visual style. Use the same skin for every button of an action group.
-   * Inherited from the `ToggleButtonGroup` when not informed.
+   * Inherited from the `ToggleButtonGroup` when not provided.
    */
   skin?: ToggleButtonSkin
 
   /**
    * Color of the selected state. Use only one color per action group.
-   * Inherited from the `ToggleButtonGroup` when not informed.
+   * Inherited from the `ToggleButtonGroup` when not provided.
    */
   color?: ToggleButtonColor
 
@@ -53,7 +54,7 @@ interface ToggleButtonBaseProps<T>
 
 export interface ToggleButtonTextProps<T = string> extends ToggleButtonBaseProps<T> {
   /**
-   * The label must be the same on every state.
+   * The label must be the same in every state.
    */
   children: React.ReactNode
   icon?: IconImage
@@ -102,12 +103,22 @@ export function ToggleButton<T = string>(props: ToggleButtonProps<T>) {
   const group = useContext(ToggleButtonGroupContext)
   const isGrouped = !!group && value !== undefined
 
+  const isRadio = isGrouped && !group.multiple
+
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const register = group?.register
+  useEffect(() => {
+    if (isGrouped && buttonRef.current) {
+      return register(buttonRef.current, value)
+    }
+  }, [isGrouped, register, value])
+
   const isControlled = 'selected' in props
   const [innerSelected, setInnerSelected] = useState(!!defaultSelected)
   const selected = isGrouped ? group.isSelected(value) : isControlled ? !!selectedProp : innerSelected
 
   const skin = skinProp ?? group?.skin ?? 'outline'
-  const color = colorProp ?? group?.color ?? 'blue'
+  const color = colorProp ?? group?.color ?? 'primary'
   const disabled = disabledProp || group?.disabled
 
   const { theme, css } = useStyles()
@@ -138,7 +149,10 @@ export function ToggleButton<T = string>(props: ToggleButtonProps<T>) {
 
   const button = (
     <button
-      aria-pressed={selected}
+      ref={buttonRef}
+      role={isRadio ? 'radio' : undefined}
+      aria-pressed={isRadio ? undefined : selected}
+      aria-checked={isRadio ? selected : undefined}
       name={group?.name}
       value={value != null ? String(value) : undefined}
       {...rest}

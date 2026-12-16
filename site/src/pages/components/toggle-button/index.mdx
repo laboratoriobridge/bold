@@ -39,7 +39,7 @@ Use it in even denser scenarios, and to enable/disable settings where the option
 
 ## Colors
 
-The selected state can be blue, red or green. Choose it considering the goal of the communication with the user and use only one color in the same action group. When in doubt, use the default blue.
+The selected state can be blue, red or green. Choose it considering the goal of the communication with the user and use only one color in the same action group. When in doubt, use the default blue. The `color` prop accepts `primary` (default), `danger` and `success`, which follow the colors of the theme (blue, red and green on the default theme).
 
 <Demo src='pages/components/toggle-button/ToggleButtonColors' />
 
@@ -48,7 +48,7 @@ The selected state can be blue, red or green. Choose it considering the goal of 
 Use `ToggleButtonGroup` to group the buttons. The `multiple` prop defines if more than one button can be selected at the same time.
 
 - Without `multiple`, `value` and `onChange` work with a single value (or `null` when nothing is selected). Clicking the selected button does nothing, unless the `clearable` prop is set.
-- With `multiple`, `value` and `onChange` work with a list of values.
+- With `multiple`, `value` and `onChange` work with a list of values, in the same order of the buttons.
 - The value of each button can be of any type (`string`, `boolean`, `enum`, etc.). Values are compared by reference, so objects must be the same instances used in the buttons.
 
 ## Usage in forms
@@ -70,7 +70,7 @@ The `onFocus` and `onBlur` events are only fired when the focus enters or leaves
 ## Accessibility
 
 - Icon-only buttons must have a descriptive `aria-label` (e.g. `aria-label="Bold"`, not just the icon).
-- `aria-pressed` communicates the current state of the button.
+- Without `multiple`, the group is announced as a radio group and each button as a radio, using `aria-checked`. With `multiple`, it is a group of toggle buttons that use `aria-pressed`.
 - Keyboard: `Tab` moves the focus to the group (and from the group to the next focusable element), `←` `→` navigate between the buttons of the group, and `Space`/`Enter` activate/deactivate the focused button. Disabled buttons are removed from the tab order.
-- The selected state does not rely only on color: the surface fill, the font weight and the border also change.
+- The selected state does not rely only on color: in the `outline` skin the surface fill and the border also change, and in the `ghost` skin the surface fill and the font weight also change.
 - Each button has a minimum target size of 24×24px (WCAG 2.5.8) and buttons of a group have at least 8px of spacing between them.
