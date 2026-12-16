@@ -2,13 +2,16 @@ import { Demo } from '../../../components/Demo'
 
 # Stepper
 
-O componente é uma indicação visual do progresso do usuário através de um conjunto de passos. Serve para guiar o usuário através de um conjunto de etapas para completar um processo específico, geralmente um Wizzard.
+O componente é uma indicação visual do progresso do usuário através de um conjunto de passos. Serve para guiar o usuário através de um conjunto de etapas para completar um processo específico, geralmente um Wizard.
 
 ## Boas práticas
 
-- Apresente os itens sequenciais da esquerda para a direita.
+- Existem dois tipos de direção para o Stepper: horizontal e vertical, que podem ser usados dependendo da interface.
+  - Horizontal: apresenta os passos sequenciais da esquerda para a direita.
+  - Vertical: apresenta os passos sequenciais de cima para baixo.
 - Permita que o usuário volte em algum passo caso necessite revisar uma etapa.
-- Sempre que possível utilize alguma indicação do status dos passos do wizard, como quando está completo/validado, se está incompleto/inválido.
+- Sempre que possível utilize alguma indicação do status dos passos do wizard, como quando está completo/validado, se está incompleto/inválido ou ativo/inativo.
+- Utilizar o Step Bar com status tracejado em conjunto com o passo inativo informa ao usuário que o próximo passo é condicional e está indisponível.
 
 ## Situação dos Steps
 
@@ -26,6 +29,10 @@ O componente é uma indicação visual do progresso do usuário através de um c
       <th>Incompleto</th>
       <td>Etapas ainda não atingidas.</td>
     </tr>
+    <tr>
+      <th>Inativo</th>
+      <td>Apresentado quando o passo é condicional e só é necessário se for acionado pelo fluxo do usuário.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -36,6 +43,12 @@ O componente é uma indicação visual do progresso do usuário através de um c
 O estado do stepper é controlado manualmente através das propriedades do componente `Step`.
 
 <Demo src='pages/components/stepper/StepperDefault' />
+
+### Direção vertical
+
+Use a propriedade `direction` para apresentar os passos de cima para baixo. A propriedade `gap` define o espaçamento entre os passos em `rem`. Sem ela, o stepper se estende para ocupar toda a altura do container pai.
+
+<Demo src='pages/components/stepper/StepperVertical' />
 
 ### Controlando o estado com o hook `useStepperState`
 
