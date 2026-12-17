@@ -10,7 +10,6 @@ exports[`should render correctly 1`] = `
   <div>
     <span
       data-testid="tooltip-inner-span"
-      title="Tooltip text"
     >
       Testing
     </span>
@@ -24,6 +23,7 @@ exports[`should render correctly 2`] = `
   -webkit-transition: opacity 200ms ease;
   transition: opacity 200ms ease;
   opacity: 0;
+  pointer-events: none;
 }
 
 .emotion-0 {

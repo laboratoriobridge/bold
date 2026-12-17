@@ -97,7 +97,6 @@ exports[`ModalHeader basic rendering should render correctly with children 1`] =
     <button
       aria-label="Close"
       class="emotion-1"
-      title="Close"
       type="button"
     >
       <span>
@@ -280,7 +279,6 @@ exports[`ModalHeader basic rendering should render correctly with props 1`] = `
     <button
       aria-label="Close"
       class="emotion-5"
-      title="Close"
       type="button"
     >
       <span>

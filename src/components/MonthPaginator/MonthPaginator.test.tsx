@@ -29,15 +29,15 @@ describe('MonthPaginator', () => {
   })
 
   it('should change the visible month on "Previous month" button click', () => {
-    const { getByTitle, getAllByText } = render(<MonthPaginator month={now.getMonth()} year={now.getFullYear()} />)
-    fireEvent.click(getByTitle('Previous month'))
+    const { getByTestId, getAllByText } = render(<MonthPaginator month={now.getMonth()} year={now.getFullYear()} />)
+    fireEvent.click(getByTestId('MonthPaginator.PrevButton'))
     const expectedMonth = now.getMonth() - 1
     expect(getAllByText(renderMonthYear(expectedMonth, now.getFullYear()))).toHaveLength(1)
   })
 
   it('should change the visible month on "Next month" button click', () => {
-    const { getByTitle, getAllByText } = render(<MonthPaginator month={now.getMonth()} year={now.getFullYear()} />)
-    fireEvent.click(getByTitle('Next month'))
+    const { getByTestId, getAllByText } = render(<MonthPaginator month={now.getMonth()} year={now.getFullYear()} />)
+    fireEvent.click(getByTestId('MonthPaginator.NextButton'))
     const expectedMonth = now.getMonth() + 1
     expect(getAllByText(renderMonthYear(expectedMonth, now.getFullYear()))).toHaveLength(1)
   })
@@ -54,12 +54,12 @@ describe('MonthPaginator', () => {
 
   it('should disable arrow buttons when, and only when, the month picker is visible', () => {
     const onChange = jest.fn()
-    const { getByTitle, getByTestId, getByText } = render(
+    const { getByTestId, getByText } = render(
       <MonthPaginator month={now.getMonth()} year={now.getFullYear()} onChange={onChange} />
     )
     const openButton = getByTestId('MonthPaginator.ShowMonthsButton')
-    const nextButton = getByTitle('Next month')
-    const prevButton = getByTitle('Previous month')
+    const nextButton = getByTestId('MonthPaginator.NextButton')
+    const prevButton = getByTestId('MonthPaginator.PrevButton')
 
     expect(nextButton.hasAttribute('disabled')).toBeFalsy()
     expect(prevButton.hasAttribute('disabled')).toBeFalsy()
@@ -76,6 +76,13 @@ describe('MonthPaginator', () => {
     expect(nextButton.hasAttribute('disabled')).toBeFalsy()
     expect(prevButton.hasAttribute('disabled')).toBeFalsy()
     expect(openButton.hasAttribute('disabled')).toBeFalsy()
+  })
+
+  it('should set "aria-label" on arrow buttons', () => {
+    const { getByTestId } = render(<MonthPaginator month={now.getMonth()} year={now.getFullYear()} />)
+
+    expect(getByTestId('MonthPaginator.PrevButton').getAttribute('aria-label')).toEqual('Previous month')
+    expect(getByTestId('MonthPaginator.NextButton').getAttribute('aria-label')).toEqual('Next month')
   })
 
   it('should fill the prop year if none is given', () => {

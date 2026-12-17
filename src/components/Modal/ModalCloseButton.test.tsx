@@ -79,7 +79,6 @@ it('should render correctly', () => {
       <button
         aria-label="Close"
         class="emotion-1"
-        title="Close"
         type="button"
       >
         <span>

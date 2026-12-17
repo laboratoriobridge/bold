@@ -24,7 +24,7 @@ export const Default = () => (
             Donec mollis eu velit nec ullamcorper.'
       placement='bottom'
     >
-      <Button skin='ghost' size='small'>
+      <Button aria-label='Delete' skin='ghost' size='small'>
         <Icon icon='trashOutline' />
       </Button>
     </Tooltip>

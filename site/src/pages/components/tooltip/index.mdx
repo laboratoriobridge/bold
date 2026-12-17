@@ -9,6 +9,12 @@ Tooltips provide additional information upon hover or focus. They often contain 
 - They should contain read-only text. The use of interactive elements, such as Buttons or Links is discouraged.
 - The position must be flexible and change depending on how close the element is to the edge of the screen.
 
+## Accessibility
+
+- The tooltip text is exposed to assistive technologies as a description of the element (`aria-describedby`), and only while the tooltip is visible. It does not give the element an accessible name.
+- Elements without visible text, such as icon-only buttons, must have their own accessible name, for example using `aria-label`.
+- Avoid setting the native `title` attribute on the element, since the browser would render its own tooltip alongside this one.
+
 ## Examples
 
 <Demo src='pages/components/tooltip/TooltipDefault' />
