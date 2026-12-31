@@ -42,6 +42,34 @@ describe('DateField', () => {
     expect(queryByText('Jan')).not.toBeNull()
     expect(queryByText('2020')).not.toBeNull()
   })
+  it('opens an empty field at the starting month without selecting a day or resetting navigation', () => {
+    const props = { initialVisibleDate: new Date(2014, 0, 12), onChange: jest.fn() }
+    const { container, getByTitle, getByText, rerender } = render(<DateField {...props} />)
+    const input = container.querySelector('input')
+    fireEvent.focus(input)
+    expect(getByText('Jan')).toBeTruthy()
+    expect(getByText('2014')).toBeTruthy()
+    expect(input.value).toBe('')
+    expect(props.onChange).not.toHaveBeenCalled()
+
+    fireEvent.click(getByTitle('Next month'))
+    const sameDate = { ...props, initialVisibleDate: new Date(2014, 0, 12) }
+    rerender(<DateField {...sameDate} />)
+    expect(getByText('Feb')).toBeTruthy()
+  })
+
+  it('prefers the selected month and restores the starting month when cleared', () => {
+    const props = { initialVisibleDate: new Date(2014, 0, 12), onChange: jest.fn() }
+    const { container, getByText, rerender } = render(<DateField {...props} value={new Date(2019, 7, 10)} />)
+    fireEvent.focus(container.querySelector('input'))
+    expect(getByText('Aug')).toBeTruthy()
+    expect(getByText('2019')).toBeTruthy()
+
+    rerender(<DateField {...props} />)
+    expect(getByText('Jan')).toBeTruthy()
+    expect(getByText('2014')).toBeTruthy()
+  })
+
   it('should set the disabled modifier when using minDate and maxDate props', () => {
     const spy = jest.spyOn(DateFieldModule, 'disableByRange')
     const { container } = render(
