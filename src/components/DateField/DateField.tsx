@@ -11,6 +11,12 @@ import { DateInput, DateInputProps } from './DateInput'
 
 export interface DateFieldProps extends DateInputProps {
   /**
+   * Month to show when the field has no selected date. Defaults to today.
+   * Does not set the input value.
+   */
+  initialVisibleDate?: Date
+
+  /**
    * Minimum date that can be selected in the calendar
    */
   minDate?: Date
@@ -32,7 +38,18 @@ export interface DateFieldProps extends DateInputProps {
 }
 
 export function DateField(props: DateFieldProps) {
-  const { calendarProps, popperProps, minDate, maxDate, value, onClick, icon, onIconClick, ...rest } = props
+  const {
+    calendarProps,
+    popperProps,
+    initialVisibleDate,
+    minDate,
+    maxDate,
+    value,
+    onClick,
+    icon,
+    onIconClick,
+    ...rest
+  } = props
 
   const { css, classes } = useStyles(createStyles)
 
@@ -41,10 +58,14 @@ export function DateField(props: DateFieldProps) {
 
   const [open, setOpen] = useState(false)
 
-  const [visibleDate, setVisibleDate] = useState(new Date())
+  const selectedTime = isValidDate(value) ? value.getTime() : undefined
+  const initialTime =
+    selectedTime === undefined && isValidDate(initialVisibleDate) ? initialVisibleDate.getTime() : undefined
+  const [visibleDate, setVisibleDate] = useState(() => new Date())
   useEffect(() => {
-    setVisibleDate(isValidDate(value) ? value : new Date())
-  }, [value])
+    const time = selectedTime === undefined ? initialTime : selectedTime
+    setVisibleDate(time === undefined ? new Date() : new Date(time))
+  }, [selectedTime, initialTime])
 
   const {
     styles: { popper: popperStyle },
